@@ -45,6 +45,14 @@ function createApp() {
     });
   });
 
+  app.get("/api/info", (req, res) => {
+    res.json({
+      service: "node-mongo-devops-app",
+      version: APP_VERSION,
+      runtime: process.version
+    });
+  });
+
   app.get("/api/tasks", async (req, res) => {
     try {
       const tasks = dbCollection
