@@ -1,0 +1,38 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: node-app-mongodb
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    image: icysamr/node-mongo-app:1.0.0
+    container_name: node-mongo-web
+    restart: unless-stopped
+    ports:
+      - "3005:3000"
+    environment:
+      - PORT=3000
+      - APP_VERSION=1.0.0
+      - MONGO_URI=mongodb://mongo:27017/devops_ete
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
+    driver: local

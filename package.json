@@ -1,0 +1,15 @@
+{
+  "name": "node-mongo-devops-app",
+  "version": "1.0.0",
+  "description": "Simple Node.js + MongoDB web application for DevOps ETE (Git, GitHub Actions, Docker Hub & Docker Compose)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node -c server.js && node -c test.js",
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0"
+  }
+}
