@@ -24,7 +24,12 @@ async function runTests() {
     const tasksJson = await tasksRes.json();
     assert.ok(Array.isArray(tasksJson.tasks));
 
-    console.log("All 3 Node.js application tests passed!");
+    const infoRes = await fetch(`http://127.0.0.1:${port}/api/info`);
+    assert.strictEqual(infoRes.status, 200);
+    const infoJson = await infoRes.json();
+    assert.strictEqual(infoJson.service, "node-mongo-devops-app");
+
+    console.log("All 4 Node.js application tests passed!");
   } finally {
     server.close();
   }
